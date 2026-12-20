@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Permit to Work &amp; Gas Safety · Teratai Refinery Unit 300 (demo)</title>
+  <meta name="description" content="ArcGIS Indoors-style use case for Indonesian oil &amp; gas: permits to work, SIMOPS checks, hazardous areas and gas detection on floor-aware maps." />
+  <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/dark/main.css" />
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>Permit to Work &amp; Gas Safety</h1>
+        <p>Teratai Refinery · Unit 300 Compressor &amp; Pump House · Kalimantan Timur <span class="tag">fictional demo</span></p>
+      </div>
+    </div>
+    <div class="clock" id="clock">Mon 21 Dec · 08:00 WITA</div>
+    <nav class="links">
+      <a id="agolLink" href="#" target="_blank" rel="noopener" hidden>ArcGIS Online (org)</a>
+      <a href="https://github.com/knlathifah/indoors-ptw-refinery" target="_blank" rel="noopener">GitHub</a>
+      <button id="aboutBtn" class="ghost">About</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left">
+      <section class="kpis" id="kpis"></section>
+      <section class="block">
+        <div class="row between">
+          <h2>Permits to work</h2>
+          <button id="newBtn" class="primary sm">＋ New permit</button>
+        </div>
+        <ul class="list" id="permitList"></ul>
+      </section>
+      <section class="block">
+        <h2>Gas release drill</h2>
+        <div class="scen">
+          <button data-g="K">Methane leak · K-301A compressor seal</button>
+          <button data-g="H">H₂S release · V-302 sour water drum</button>
+          <button data-g="0" class="ghostbtn">Reset gas</button>
+        </div>
+        <p class="hint">Detectors read the simulated cloud live. A high alarm stops all hot work, and the app flags every permit inside the cloud.</p>
+      </section>
+    </aside>
+
+    <section class="mapwrap">
+      <div id="viewDiv"></div>
+      <div class="floors" id="floors"></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="tZones" checked /> Hazardous areas</label>
+        <label><input type="checkbox" id="tPermits" checked /> Permits</label>
+        <label><input type="checkbox" id="tEquip" checked /> Equipment</label>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="banner" id="banner" hidden></div>
+    </section>
+
+    <aside class="panel right">
+      <section class="block detail" id="detail"></section>
+      <section class="block grow">
+        <h2>Gas detectors</h2>
+        <ul class="list dets" id="dets"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="about">
+    <h2>About this demo</h2>
+    <p>An oil &amp; gas take on ArcGIS Indoors: the indoor map of a process building becomes the shared picture for the
+      <b>permit to work (PTW)</b> process. Area authorities can see each permit's work area on the right floor, next to the
+      equipment, the hazardous-area classification and the gas detectors.</p>
+    <ul>
+      <li>Layers follow the ArcGIS Indoors model (Facilities → Levels → Units) plus equipment, hazardous zones, gas detectors and permits.</li>
+      <li>SIMOPS checks run on every permit: hot work in Zone 1/2, running equipment inside the work area, isolations not confirmed,
+        hot work near confined-space entry or line breaking, hot work directly above other work, and gas in the area.</li>
+      <li>Draw a new permit on the map to see the checks before you submit it. Changes last for this browser session only.</li>
+      <li>The refinery, tags, companies and readings are invented. The location is only for illustration. The rules are simplified and are not a substitute for a site's PTW procedure.</li>
+    </ul>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <script src="https://js.arcgis.com/4.34/"></script>
+  <script src="config.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
