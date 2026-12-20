@@ -89,7 +89,7 @@ dl.props dd { margin: 0; }
 .mapwrap { position: relative; min-width: 0; }
 #viewDiv { position: absolute; inset: 0; }
 .floors { position: absolute; top: 16px; left: 16px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
-.floors button { width: 56px; height: 40px; background: rgba(22,24,27,.94); font-weight: 650; font-size: 13px; position: relative; }
+.floors button { width: 66px; white-space: nowrap; height: 40px; background: rgba(22,24,27,.94); font-weight: 650; font-size: 13px; position: relative; }
 .floors button.on { background: var(--accent); color: #1f1900; border-color: var(--accent); }
 .floors .bdg { position: absolute; top: -6px; right: -8px; font-size: 10px; background: var(--bad); color: #fff; border-radius: 99px; padding: 0 5px; line-height: 15px; }
 .toggles { position: absolute; top: 16px; right: 64px; background: rgba(22,24,27,.94); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 12px; z-index: 2; display: flex; gap: 12px; }
@@ -97,7 +97,7 @@ dl.props dd { margin: 0; }
 .legend { position: absolute; bottom: 16px; left: 16px; background: rgba(22,24,27,.94); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; max-width: calc(100% - 32px); z-index: 2; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 11px; height: 11px; display: inline-block; border-radius: 2px; }
-.banner { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: rgba(22,24,27,.96); border: 1px solid var(--accent); border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600; z-index: 3; max-width: 70%; text-align: center; }
+.banner { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(22,24,27,.96); border: 1px solid var(--accent); border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600; z-index: 3; max-width: 70%; text-align: center; }
 .banner.alarm { background: rgba(255,90,90,.95); border-color: #fff; color: #fff; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { background: rgba(180,30,30,.95); } }
 

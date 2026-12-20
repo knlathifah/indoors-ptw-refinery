@@ -114,7 +114,7 @@ require([
     state.permits = permits.features.map(f => f.properties);
     buildStatic(); buildUI(); setLevel(state.level);
     view.center = toLL(50, 25); view.zoom = 19;
-    view.when(() => view.goTo(ring([-6, -8, 106, 78]).extent).catch(() => {}));
+    view.when(() => view.goTo(ring([-2, -4, 102, 74]).extent).catch(() => {}));
     setInterval(tick, 1000);
   });
 
@@ -247,9 +247,11 @@ require([
     const alarms = gasAlarms(), high = alarms.filter(r => alarmOf(r.d, r.v) === "high");
     if (high.length) {
       const top = high.sort((a, b) => b.v / b.d.ALARM_HIGH - a.v / a.d.ALARM_HIGH)[0];
-      const affected = state.permits.filter(p => p.STATUS === "Active" && checks(p).some(i => i[0] === "block" && /Gas|gas/.test(i[1])));
+      const affected = state.permits.filter(p => p.STATUS === "Active" && checks(p).some(i => i[0] === "block" && /^Gas/.test(i[1])));
+      $("suspendBtn").hidden = !affected.length;
+      $("suspendBtn").onclick = () => { affected.forEach(p => p.STATUS = "Suspended"); styleAll(); renderAll(); $("suspendBtn").hidden = true; };
       banner(`GAS HIGH ALARM · ${top.d.DET_ID} ${top.v.toFixed(0)} ${top.d.UNIT} on ${short(top.d.LEVEL_ID)} · Muster at M-3 · ${affected.length} active permit(s) to suspend`, 0, true);
-    } else if ($("banner").classList.contains("alarm")) hideBanner();
+    } else { $("suspendBtn").hidden = true; if ($("banner").classList.contains("alarm")) hideBanner(); }
     const n = {}; alarms.forEach(r => n[r.d.LEVEL_ID] = (n[r.d.LEVEL_ID] || 0) + 1);
     document.querySelectorAll(".floors button").forEach(b => { b.querySelector(".bdg")?.remove(); if (n[b.dataset.id]) { const s = document.createElement("span"); s.className = "bdg"; s.textContent = n[b.dataset.id]; b.appendChild(s); } });
   }

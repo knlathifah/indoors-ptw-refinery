@@ -6,7 +6,7 @@
   <title>Permit to Work &amp; Gas Safety · Teratai Refinery Unit 300 (demo)</title>
   <meta name="description" content="ArcGIS Indoors-style use case for Indonesian oil &amp; gas: permits to work, SIMOPS checks, hazardous areas and gas detection on floor-aware maps." />
   <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/dark/main.css" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +41,7 @@
           <button data-g="K">Methane leak · K-301A compressor seal</button>
           <button data-g="H">H₂S release · V-302 sour water drum</button>
           <button data-g="0" class="ghostbtn">Reset gas</button>
+          <button id="suspendBtn" class="danger" hidden>Suspend affected permits</button>
         </div>
         <p class="hint">Detectors read the simulated cloud live. A high alarm stops all hot work, and the app flags every permit inside the cloud.</p>
       </section>
@@ -83,7 +84,7 @@
   </dialog>
 
   <script src="https://js.arcgis.com/4.34/"></script>
-  <script src="config.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="config.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
